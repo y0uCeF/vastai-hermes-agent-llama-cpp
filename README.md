@@ -117,7 +117,8 @@ Workflow:
 - `.github/workflows/push-hermes-to-ghcr.yml`
 
 Published image:
-- `ghcr.io/y0ucef/hermes-agent:latest`
+- `ghcr.io/y0ucef/hermes-agent-llama-cpp:latest`
+- `ghcr.io/y0ucef/hermes-agent-llama-cpp:v0.23.6-b12966-cuda-12.9`
 
 ---
 

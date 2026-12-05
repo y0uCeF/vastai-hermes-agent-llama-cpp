@@ -2,8 +2,9 @@ name: Push Hermes Agent to GHCR
 
 env:
   IMAGE_NAME: ghcr.io/y0ucef/hermes-agent-llama-cpp
-  HERMES_REF: v2026.8.31
-  LLAMA_CPP_REF: v0.2.0-cuda-12.9
+  HERMES_REF: v0.23.6
+  LLAMA_CPP_REF: b12966-mix-e49c75f-cuda-12.9
+  IMAGE_TAG: v0.23.6-b12966-cuda-12.9
 
 on:
   push:
@@ -51,4 +52,4 @@ jobs:
             LLAMA_CPP_REF=${{ env.LLAMA_CPP_REF }}
           tags: |
             ${{ env.IMAGE_NAME }}:latest
-            ${{ env.IMAGE_NAME }}:${{ env.HERMES_REF }}-${{ env.LLAMA_CPP_REF }}
+            ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
