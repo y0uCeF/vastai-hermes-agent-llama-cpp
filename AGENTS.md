@@ -26,13 +26,15 @@ The image extends `vastai/llama-cpp` (pinned to a specific base tag) and adds:
 │   │   ├── vast_agents/
 │   │   │   └── hermes-agent.md       # Vast.ai agent capability description
 │   │   ├── vast_boot.d/
-│   │   │   └── 05-llama-env.sh       # Boot hook: sets LLAMA_MODEL / PORTAL_CONFIG defaults
+│   │   │   ├── 05-llama-env.sh       # Boot hook: sets LLAMA_MODEL / PORTAL_CONFIG defaults
+│   │   │   └── 06-hermes-store.sh    # Boot hook: rebuilds the Hermes tool store a volume shadows
 │   │   └── vast_capabilities.d/
 │   │       └── 50-hermes-agent.yaml  # Vast.ai capability manifest
 │   └── opt/
 │       ├── instance-tools/tests/
 │       │   └── hermes-agent.d/
-│       │       └── 10-hermes-dashboard.sh  # Health-check test for the Hermes dashboard
+│       │       ├── 10-hermes-dashboard.sh  # Health-check test for the Hermes dashboard
+│       │       └── 20-hermes-store.sh      # Asserts the launcher's store interpreter exists
 │       └── supervisor-scripts/
 │           ├── hermes-agent.sh       # Hermes service entrypoint (waits for llama, materialises config, starts dashboard)
 │           └── llama.sh              # llama-server entrypoint
@@ -74,6 +76,19 @@ At startup, `hermes-agent.sh` writes `$HERMES_HOME/config.yaml` from the first s
 3. `HERMES_CONFIG_INLINE` — written directly as YAML text
 4. An existing file at `$HERMES_HOME/config.yaml` — left untouched
 5. `ROOT/etc/hermes-agent/config.seed.yaml` — placeholders replaced from env vars
+
+### Hermes tool store and volumes
+
+`hermes-install.sh` runs at build time with `HERMES_HOME=/workspace/.hermes`, so the store
+interpreter it pins (`/workspace/.hermes/tools/python-<pin>/bin/python3`) and the launchers
+under `/opt/hermes-agent/.hermes/bin/` that exec it are baked into the image. A volume
+mounted at `/workspace` shadows that store, and one written by an older Hermes pin leaves
+the launcher pointing at a missing interpreter: every `hermes` command then dies with
+`exec: ...: not found` before any Hermes code runs, so `hermes-agent` and `hermes-gateway`
+restart-loop under supervisor. `06-hermes-store.sh` repairs this at boot by running PM
+(`python3 -m pm.cli install --tools-only --without chromium --without cua-driver`) against
+the home the launcher names, which rebuilds only `tools/` and leaves state, skills, memories
+and the llama.cpp cache on the volume untouched.
 
 ### Environment Variables
 
