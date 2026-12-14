@@ -118,7 +118,7 @@ Workflow:
 
 Published image:
 - `ghcr.io/y0ucef/hermes-agent-llama-cpp:latest`
-- `ghcr.io/y0ucef/hermes-agent-llama-cpp:v0.23.6-b12966-cuda-12.9`
+- `ghcr.io/y0ucef/hermes-agent-llama-cpp:v1.0.4-b13146-cuda-12.9`
 
 ---
 

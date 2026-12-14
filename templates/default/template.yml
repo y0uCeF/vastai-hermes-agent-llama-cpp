@@ -1,6 +1,6 @@
 name: "Hermes Agent"
 image: vastai/hermes-agent
-tag: "v0.23.6-b12966-cuda-12.9"
+tag: "v1.0.4-b13146-cuda-12.9"
 href: https://hub.docker.com/r/vastai/hermes-agent/
 repo: vastai/hermes-agent
 desc: "Hermes Agent dashboard backed by a private local llama.cpp server."
